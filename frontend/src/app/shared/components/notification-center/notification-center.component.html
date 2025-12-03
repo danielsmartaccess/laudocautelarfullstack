@@ -1,0 +1,15 @@
+<div class="notification-stack" *ngIf="notifier.messages().length">
+  <div
+    class="alert"
+    *ngFor="let message of notifier.messages()"
+    [class.alert-success]="message.kind === 'success'"
+    [class.alert-danger]="message.kind === 'error'"
+    [class.alert-info]="message.kind === 'info'"
+    role="alert"
+  >
+    <div class="d-flex justify-content-between align-items-center">
+      <span>{{ message.text }}</span>
+      <button class="btn btn-sm btn-link" (click)="notifier.dismiss(message.id)">×</button>
+    </div>
+  </div>
+</div>

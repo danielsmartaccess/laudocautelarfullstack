@@ -1,0 +1,285 @@
+<div class="container mt-4 mb-5">
+    <h2>{{ isEdit ? 'Editar' : 'Novo' }} Laudo</h2>
+    <form (ngSubmit)="save()" #form="ngForm">
+
+        <!-- Identificação -->
+        <div class="card mb-3">
+            <div class="card-header">Identificação do Veículo</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Placa</label>
+                        <input type="text" class="form-control" [(ngModel)]="laudo.placa" name="placa" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">VIN (Chassi)</label>
+                        <input type="text" class="form-control" [(ngModel)]="laudo.vin" name="vin" required>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Motor</label>
+                        <input type="text" class="form-control" [(ngModel)]="laudo.motor" name="motor">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Ano/Modelo</label>
+                        <input type="text" class="form-control" [(ngModel)]="laudo.anoModelo" name="anoModelo">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">CRLV Ok?</label>
+                        <select class="form-select" [(ngModel)]="laudo.crlvOk" name="crlvOk">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Histórico de Risco?</label>
+                        <select class="form-select" [(ngModel)]="laudo.historicoRisco" name="historicoRisco">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estrutura -->
+        <div class="card mb-3">
+            <div class="card-header">Estrutura Física</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Longarinas</label>
+                        <select class="form-select" [(ngModel)]="laudo.longarinas" name="longarinas">
+                            <option value="Íntegra">Íntegra</option>
+                            <option value="Reparada">Reparada</option>
+                            <option value="Danificada">Danificada</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Colunas</label>
+                        <select class="form-select" [(ngModel)]="laudo.colunas" name="colunas">
+                            <option value="Íntegra">Íntegra</option>
+                            <option value="Reparada">Reparada</option>
+                            <option value="Danificada">Danificada</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Corta-fogo</label>
+                        <select class="form-select" [(ngModel)]="laudo.cortafogo" name="cortafogo">
+                            <option value="Original">Original</option>
+                            <option value="Mexido">Mexido</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Colisão Grave?</label>
+                        <select class="form-select" [(ngModel)]="laudo.colisaoGrave" name="colisaoGrave">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Obs. Estrutura</label>
+                    <textarea class="form-control" [(ngModel)]="laudo.obsEstrutura" name="obsEstrutura"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carroceria e Pintura -->
+        <div class="card mb-3">
+            <div class="card-header">Carroceria e Pintura</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Espessura Pintura (microns)</label>
+                        <input type="number" class="form-control" [(ngModel)]="laudo.pinturaEsp" name="pinturaEsp">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Tonalidade Diferente?</label>
+                        <select class="form-select" [(ngModel)]="laudo.tonalidade" name="tonalidade">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Vidros Originais?</label>
+                        <select class="form-select" [(ngModel)]="laudo.vidrosOrig" name="vidrosOrig">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Faróis Originais?</label>
+                        <select class="form-select" [(ngModel)]="laudo.faroisOrig" name="faroisOrig">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Obs. Pintura</label>
+                    <textarea class="form-control" [(ngModel)]="laudo.obsPintura" name="obsPintura"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anti-Enchente -->
+        <div class="card mb-3">
+            <div class="card-header">Anti-Enchente</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Oxidação?</label>
+                        <select class="form-select" [(ngModel)]="laudo.oxidacao" name="oxidacao">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Carpetes</label>
+                        <select class="form-select" [(ngModel)]="laudo.carpetes" name="carpetes">
+                            <option value="Íntegros">Íntegros</option>
+                            <option value="Úmidos/Sujos">Úmidos/Sujos</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Odor?</label>
+                        <select class="form-select" [(ngModel)]="laudo.odor" name="odor">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Elétrico Geral</label>
+                        <select class="form-select" [(ngModel)]="laudo.eletricoGeral" name="eletricoGeral">
+                            <option value="Ok">Ok</option>
+                            <option value="Falha">Falha</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OBD -->
+        <div class="card mb-3">
+            <div class="card-header">Diagnóstico OBD</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Falhas OBD?</label>
+                        <select class="form-select" [(ngModel)]="laudo.falhasObd" name="falhasObd">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">KM OBD</label>
+                        <input type="number" class="form-control" [(ngModel)]="laudo.kmObd" name="kmObd">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Consistência KM?</label>
+                        <select class="form-select" [(ngModel)]="laudo.consistenciaKm" name="consistenciaKm">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label">Airbags</label>
+                        <select class="form-select" [(ngModel)]="laudo.airbags" name="airbags">
+                            <option value="Ativos">Ativos</option>
+                            <option value="Inativos/Estourados">Inativos/Estourados</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Obs. OBD</label>
+                    <textarea class="form-control" [(ngModel)]="laudo.obsObd" name="obsObd"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mecânica e Testes -->
+        <div class="card mb-3">
+            <div class="card-header">Mecânica e Testes Funcionais</div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Vazamentos?</label>
+                        <select class="form-select" [(ngModel)]="laudo.vazamentos" name="vazamentos">
+                            <option value="Sim">Sim</option>
+                            <option value="Não">Não</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Pneus</label>
+                        <select class="form-select" [(ngModel)]="laudo.pneus" name="pneus">
+                            <option value="Uniforme">Uniforme</option>
+                            <option value="Desgaste Irregular">Desgaste Irregular</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Suspensão</label>
+                        <select class="form-select" [(ngModel)]="laudo.suspensao" name="suspensao">
+                            <option value="Ok">Ok</option>
+                            <option value="Ruídos/Folgas">Ruídos/Folgas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Direção</label>
+                        <select class="form-select" [(ngModel)]="laudo.direcao" name="direcao">
+                            <option value="Normal">Normal</option>
+                            <option value="Ruídos/Dura">Ruídos/Dura</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Freios</label>
+                        <select class="form-select" [(ngModel)]="laudo.freios" name="freios">
+                            <option value="Normal">Normal</option>
+                            <option value="Baixo/Ruído">Baixo/Ruído</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label class="form-label">Sistema Elétrico</label>
+                        <select class="form-select" [(ngModel)]="laudo.sistemaEletrico" name="sistemaEletrico">
+                            <option value="Ok">Ok</option>
+                            <option value="Falhas">Falhas</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Conclusão -->
+        <div class="card mb-3 border-primary">
+            <div class="card-header bg-primary text-white">Conclusão</div>
+            <div class="card-body">
+                <div class="mb-3">
+                    <label class="form-label">Status do Veículo</label>
+                    <select class="form-select" [(ngModel)]="laudo.statusVeiculo" name="statusVeiculo">
+                        <option value="Sem restrições relevantes">Sem restrições relevantes</option>
+                        <option value="Com restrições">Com restrições</option>
+                        <option value="Reprovado">Reprovado</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Observações Finais</label>
+                    <textarea class="form-control" rows="3" [(ngModel)]="laudo.observacoesFinais"
+                        name="observacoesFinais"></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Fotos (Selecione múltiplas)</label>
+                    <input type="file" class="form-control" multiple (change)="onFileSelected($event)" accept="image/*">
+                </div>
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-2">
+            <a routerLink="/laudos" class="btn btn-secondary">Cancelar</a>
+            <button type="submit" class="btn btn-success" [disabled]="!form.valid">Salvar Laudo</button>
+        </div>
+    </form>
+</div>

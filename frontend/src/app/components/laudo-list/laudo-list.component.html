@@ -1,0 +1,35 @@
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Laudos</h2>
+        <a routerLink="/laudos/novo" class="btn btn-primary">Novo Laudo</a>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-4" *ngFor="let laudo of laudos">
+            <div class="card h-100 shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title d-flex justify-content-between">
+                        {{ laudo.placa }}
+                        <small class="text-muted">{{ laudo.anoModelo }}</small>
+                    </h5>
+                    <h6 class="card-subtitle mb-2 text-muted">{{ laudo.vin }}</h6>
+                    <p class="card-text mt-3">
+                        <strong>Status:</strong>
+                        <span [class.text-success]="laudo.statusVeiculo === 'Sem restrições relevantes'"
+                            [class.text-danger]="laudo.statusVeiculo !== 'Sem restrições relevantes'">
+                            {{ laudo.statusVeiculo }}
+                        </span>
+                    </p>
+                    <p class="card-text"><strong>IPA Score:</strong> {{ laudo.ipaScore }}</p>
+                </div>
+                <div class="card-footer bg-white d-flex justify-content-between">
+                    <a [routerLink]="['/laudos', laudo.id]" class="btn btn-outline-primary btn-sm">Ver/Editar</a>
+                    <button (click)="deleteLaudo(laudo.id)" class="btn btn-outline-danger btn-sm">Excluir</button>
+                </div>
+            </div>
+        </div>
+        <div *ngIf="laudos.length === 0" class="col-12 text-center">
+            <p class="text-muted">Nenhum laudo encontrado.</p>
+        </div>
+    </div>
+</div>

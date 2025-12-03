@@ -1,0 +1,23 @@
+<app-notification-center></app-notification-center>
+
+<header class="app-header" *ngIf="authService.user() as user">
+  <div class="container header-content">
+    <a routerLink="/laudos" class="brand">Laudo Cautelar</a>
+
+    <nav class="nav-links">
+      <a routerLink="/laudos" routerLinkActive="active" class="nav-link">Laudos</a>
+    </nav>
+
+    <div class="user-actions" style="display: flex; align-items: center; gap: 1rem;">
+      <span class="text-muted">{{ user.nome }}</span>
+      <button class="btn btn-outline" (click)="logout()">
+        <span class="material-icons" style="font-size: 1.2rem;">logout</span>
+        Sair
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container animate-fade-in" style="padding-top: 2rem; padding-bottom: 2rem;">
+  <router-outlet></router-outlet>
+</main>

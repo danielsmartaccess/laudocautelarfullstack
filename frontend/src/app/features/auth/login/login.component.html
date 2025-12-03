@@ -1,0 +1,36 @@
+<div class="login-wrapper animate-fade-in">
+  <div class="card login-card">
+    <div class="text-center mb-4">
+      <h1 class="brand" style="font-size: 2rem; margin-bottom: 0.5rem;">Laudo Cautelar</h1>
+      <p class="text-muted">Acesse o sistema para gerenciar laudos</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+      <div class="mb-3">
+        <label>E-mail</label>
+        <input type="email" placeholder="ex: admin@example.com" formControlName="email"
+          [style.border-color]="emailControl?.invalid && emailControl?.touched ? 'var(--danger)' : ''" />
+        <small class="text-muted" *ngIf="emailControl?.invalid && emailControl?.touched"
+          style="color: var(--danger) !important;">
+          Informe um e-mail válido.
+        </small>
+      </div>
+
+      <div class="mb-4">
+        <label>Senha</label>
+        <input type="password" placeholder="••••••••" formControlName="senha"
+          [style.border-color]="senhaControl?.invalid && senhaControl?.touched ? 'var(--danger)' : ''" />
+        <small class="text-muted" *ngIf="senhaControl?.invalid && senhaControl?.touched"
+          style="color: var(--danger) !important;">
+          Senha mínima de 6 caracteres.
+        </small>
+      </div>
+
+      <button class="btn btn-primary w-100" type="submit" [disabled]="loading" style="padding: 0.75rem;">
+        <span class="material-icons" *ngIf="!loading">login</span>
+        <span *ngIf="loading">Entrando...</span>
+        <span *ngIf="!loading">Acessar Sistema</span>
+      </button>
+    </form>
+  </div>
+</div>

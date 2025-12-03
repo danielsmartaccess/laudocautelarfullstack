@@ -1,0 +1,15 @@
+:host {
+  display: block;
+}
+
+.card {
+  border-radius: 0.5rem;
+}
+
+.card-header {
+  font-weight: 600;
+}
+
+textarea {
+  min-height: 80px;
+}
