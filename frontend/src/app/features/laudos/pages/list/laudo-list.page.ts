@@ -63,8 +63,12 @@ export class LaudoListPage implements OnInit {
   }
 
   excluir(id: number) {
+    console.log('Tentando excluir laudo:', id);
     if (confirm('Deseja realmente excluir este laudo?')) {
+      console.log('Confirmação aceita, chamando store.deleteLaudo');
       this.store.deleteLaudo(id);
+    } else {
+      console.log('Exclusão cancelada pelo usuário');
     }
   }
 
